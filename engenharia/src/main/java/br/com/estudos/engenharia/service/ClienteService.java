@@ -1,5 +1,7 @@
 package br.com.estudos.engenharia.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import br.com.estudos.engenharia.dto.ClienteDTO;
@@ -21,5 +23,9 @@ public class ClienteService {
 	public ClienteDTO obter(Long id) {
 		Cliente cliente = repository.findById(id).orElseThrow(() -> new NoResultException());
 		return new ClienteDTO(cliente.getId(), cliente.getNome(), cliente.getCpf());
+	}
+	
+	public List<ClienteDTO> listar(){
+		return repository.findAll().stream().map(c -> new ClienteDTO(c.getId(), c.getNome(), c.getCpf())).toList();
 	}
 }

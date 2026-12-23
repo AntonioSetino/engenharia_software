@@ -1,5 +1,7 @@
 package br.com.estudos.engenharia.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,7 +28,7 @@ public class ClienteController {
 	@PostMapping
 	public ResponseEntity<Cliente> salvar(@RequestBody Cliente cliente) {
 		try {
-			return new ResponseEntity<Cliente>(service.salvar(cliente), HttpStatus.CREATED);
+			return new ResponseEntity(service.salvar(cliente), HttpStatus.CREATED);
 		} catch (ResponseStatusException e) {
 			throw e;
 		}
@@ -35,10 +37,15 @@ public class ClienteController {
 	@GetMapping(path = "/{id}")
 	public ResponseEntity<ClienteDTO> obter(@PathVariable("id") Long id) {
 		try {
-			return new ResponseEntity<ClienteDTO>(service.obter(id), HttpStatus.OK);
+			return new ResponseEntity(service.obter(id), HttpStatus.OK);
 		} catch (NoResultException e) {
 			return new ResponseEntity<ClienteDTO>(HttpStatus.NO_CONTENT);
 		}
+	}
+	
+	@GetMapping
+	public ResponseEntity<List<ClienteDTO>> listar() {
+		return new ResponseEntity(service.listar(), HttpStatus.OK);
 	}
 	
 }
