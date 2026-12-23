@@ -14,10 +14,6 @@ spring:
 server:
   servlet:
     context-path: /engenharia-software
-logging:
-  level:
-    org.springframework.security: TRACE
-    org.springframework.web: DEBUG
 encryption:
   passphrase: "engenharia-software-v1@2026:3Py6763det6jmJWJAEB9K2gIJjFKH8xFmrg7//ZiFbE="
   salt: "ga0ELWTIecz5SaPfw0s4ghfo4zrrW2RWq6rDhmJFZ98="
