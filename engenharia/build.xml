@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="engenharia-software" default="redeploy" basedir=".">
+
+	<!-- ========================================================= -->
+    <!-- Caminhos -->
+    <!-- ========================================================= -->
+	
+	<property name="tomcat.home" value="/opt/apache-tomcat-11.0.30"/>
+	<property name="tomcat.webapps.dir" value="${tomcat.home}/webapps"/>
+	<property name="tomcat.shutdown.script" value="${tomcat.home}/bin/shutdown.sh"/>
+	<property name="tomcat.startup.script" value="${tomcat.home}/bin/startup.sh"/>
+	
+    <property name="src.dir" value="src/main/java"/>
+    <property name="test.dir" value="src/test/java"/>
+    <property name="target.dir" value="target"/>
+	
+    <!-- ========================================================= -->
+    <!-- Configurações principais -->
+    <!-- ========================================================= -->
+
+	<property name="war.filename" value="engenharia-software"/>
+    <property name="java.version" value="21"/>
+	<property name="maven.executable" value="mvn"/>
+    <property name="maven.version.expected" value="3.10.3"/>
+
+    <!-- Parâmetros comuns do Maven -->
+    <property name="maven.common.args" value="-Djava.version=${java.version}"/>
+
+    <!-- ========================================================= -->
+    <!-- Validações -->
+    <!-- ========================================================= -->
+
+    <target name="check-java">
+        <echo message="Verificando Java..."/>
+        <exec executable="java" failonerror="true">
+            <arg value="-version"/>
+        </exec>
+
+        <echo message="Java esperado: ${java.version}"/>
+    </target>
+
+    <target name="check-maven">
+        <echo message="Verificando Maven..."/>
+        <exec executable="${maven.executable}" failonerror="true">
+            <arg value="-version"/>
+        </exec>
+
+        <echo message="Maven esperado: ${maven.version.expected}"/>
+    </target>
+
+    <target name="validate-env" depends="check-java,check-maven">
+        <echo message="Ambiente validado para Java ${java.version} e Maven ${maven.version.expected}."/>
+    </target>
+
+    <!-- ========================================================= -->
+    <!-- Targets Maven -->
+    <!-- ========================================================= -->
+
+    <target name="clean" >
+        <echo message="Limpando projeto com Maven..."/>
+        <exec executable="${maven.executable}" failonerror="true">
+            <arg value="clean"/>
+            <!--<arg line="${maven.common.args}"/>-->
+        </exec>
+    </target>
+	
+	<target name="install">
+        <echo message="Instalando artefato no repositório Maven local..."/>
+        <exec executable="${maven.executable}" failonerror="true">
+            <arg value="clean"/>
+            <arg value="install"/>
+            <arg line="${maven.common.args}"/>
+        </exec>
+    </target>
+
+    <target name="spring-boot-run" depends="validate-env">
+        <echo message="Executando aplicação Spring Boot..."/>
+        <exec executable="${maven.executable}" failonerror="true">
+            <arg value="spring-boot:run"/>
+            <arg line="${maven.common.args}"/>
+        </exec>
+    </target>
+
+    <target name="compile">
+        <echo message="Compilando aplicação Java ${java.version}..."/>
+        <exec executable="${maven.executable}" failonerror="true">
+            <arg value="compile"/>
+            <arg line="${maven.common.args}"/>
+        </exec>
+    </target>
+
+	<target name="undeploy">
+		<echo message="Limpando webapp do Tomcat"/>
+		<delete file="${tomcat.webapps.dir}/${war.filename}.war" quiet="false" failonerror="true" />
+		<delete dir="${tomcat.webapps.dir}/${war.filename}" quiet="false" failonerror="true" />
+	</target>
+
+    <target name="package">
+        <echo message="Empacotando aplicação Spring Boot..."/>
+        <exec executable="${maven.executable}" failonerror="true">
+            <arg value="clean"/>
+            <arg value="package"/>
+        	<arg value="-DskipTests"/>
+            <arg line="${maven.common.args}"/>
+        </exec>
+    </target>
+	
+	<target name="deploy" depends="package">
+	    <echo message="Copiando WAR para o Tomcat em ${tomcat.webapps.dir}..."/>
+	    <copy todir="${tomcat.webapps.dir}" overwrite="true">
+	        <fileset dir="${target.dir}">
+	            <include name="${war.filename}.war"/>
+	        </fileset>
+	    </copy>
+	</target>
+	
+	<target name="redeploy" depends="stop-tomcat, undeploy, deploy, start-tomcat">
+	</target>
+    	
+	<!-- ========================================================= -->
+    <!-- Executáveis -->
+    <!-- ========================================================= -->
+	
+	<target name="stop-tomcat">
+		<echo message="Parando execução do Tomcat..."/>
+		<exec executable="${tomcat.shutdown.script}"
+	          dir="${tomcat.home}/bin"
+	          failonerror="true">
+	    </exec>
+	</target>
+	
+	<target name="start-tomcat">
+		<echo message="Iniciando execução do Tomcat..."/>
+		<exec executable="${tomcat.startup.script}"
+	          dir="${tomcat.home}/bin"
+	          failonerror="true">
+	    </exec>
+	</target>
+
+    <!-- ========================================================= -->
+    <!-- Informações -->
+    <!-- ========================================================= -->
+
+    <target name="help">
+        <echo message="Targets disponíveis:"/>
+        <echo message=" ant clean - Executa mvn clean"/>
+        <echo message=" ant compile - Executa mvn compile"/>
+        <echo message=" ant test - Executa mvn test"/>
+        <echo message=" ant package - Executa mvn clean package"/>
+        <echo message=" ant install - Executa mvn clean install"/>
+        <echo message=" ant skip-tests - Executa mvn clean package -DskipTests"/>
+        <echo message=" ant spring-boot-run - Executa mvn spring-boot:run"/>
+        <echo message=" ant package-profile - Executa mvn clean package -Pprofile"/>
+        <echo message=""/>
+        <echo message="Exemplo com profile:"/>
+        <echo message=" ant package-profile -Dmaven.profiles=dev"/>
+    </target>
+
+</project>

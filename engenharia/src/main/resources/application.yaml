@@ -1,3 +1,24 @@
 spring:
   application:
-    name: engenharia
+    name: engenharia-software
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: false
+  security:
+    debug: true
+    jwt:
+      secret: "0mKPuPsFg1IueomZiT/98/GeIukbn+9OT/i0M0vKMtw="
+      issuer: "engenharia-software"
+      expiration-minutes: 5
+server:
+  servlet:
+    context-path: /engenharia-software
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.web: DEBUG
+encryption:
+  passphrase: "engenharia-software-v1@2026:3Py6763det6jmJWJAEB9K2gIJjFKH8xFmrg7//ZiFbE="
+  salt: "ga0ELWTIecz5SaPfw0s4ghfo4zrrW2RWq6rDhmJFZ98="
+  iterations: 310000
