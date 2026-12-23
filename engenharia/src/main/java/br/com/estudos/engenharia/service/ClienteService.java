@@ -4,8 +4,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import br.com.estudos.engenharia.audit.Auditavel;
 import br.com.estudos.engenharia.dto.ClienteDTO;
-import br.com.estudos.engenharia.model.Cliente;
+import br.com.estudos.engenharia.mapper.ClienteMapper;
 import br.com.estudos.engenharia.repository.ClienteRepository;
 import jakarta.persistence.NoResultException;
 import lombok.RequiredArgsConstructor;
@@ -15,17 +16,20 @@ import lombok.RequiredArgsConstructor;
 public class ClienteService {
 
 	private final ClienteRepository repository;
+	private final ClienteMapper mapper;
 	
-	public Cliente salvar(Cliente cliente) {
-		return repository.save(cliente);
+	@Auditavel(classe = "ClienteService")
+	public ClienteDTO salvar(ClienteDTO clienteDTO) {
+		return mapper.toDTO(repository.save(mapper.toPOJO(clienteDTO)));
 	}
 	
+	@Auditavel(classe = "ClienteService")
 	public ClienteDTO obter(Long id) {
-		Cliente cliente = repository.findById(id).orElseThrow(() -> new NoResultException());
-		return new ClienteDTO(cliente.getId(), cliente.getNome(), cliente.getCpf());
+		return mapper.toDTO(repository.findById(id).orElseThrow(() -> new NoResultException()));
 	}
 	
+	@Auditavel(classe = "ClienteService")
 	public List<ClienteDTO> listar(){
-		return repository.findAll().stream().map(c -> new ClienteDTO(c.getId(), c.getNome(), c.getCpf())).toList();
+		return mapper.toListDTO(repository.findAll());
 	}
 }

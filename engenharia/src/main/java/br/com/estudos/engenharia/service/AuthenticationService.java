@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 public class AuthenticationService {
 
 	private final AuthenticationManager authenticationManager;
-	
+
 	public Authentication autenticar(LoginRequestDTO loginDTO) {
 		try {
 			return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginDTO.username(), loginDTO.password()));

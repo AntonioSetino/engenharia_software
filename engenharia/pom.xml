@@ -31,6 +31,7 @@
 		<java.version>21</java.version>
 		<spring-cloud.version>2026.0.0</spring-cloud.version>
 		<maven.compiler.release>21</maven.compiler.release>
+		<mapstruct.version>1.6.3</mapstruct.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -76,7 +77,11 @@
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-circuitbreaker-reactor-resilience4j</artifactId>
 		</dependency>
-
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-aspectj</artifactId>
+		    <scope>provided</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
@@ -92,6 +97,11 @@
 			<artifactId>spring-boot-configuration-processor</artifactId>
 			<optional>true</optional>
 		</dependency>
+		<dependency>
+	        <groupId>org.mapstruct</groupId>
+	        <artifactId>mapstruct</artifactId>
+	        <version>${mapstruct.version}</version>
+	    </dependency>
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
@@ -129,6 +139,11 @@
 									<artifactId>lombok</artifactId>
 								</path>
 								<path>
+								    <groupId>org.mapstruct</groupId>
+								    <artifactId>mapstruct-processor</artifactId>
+								    <version>${mapstruct.version}</version>
+								</path>
+								<path>
 									<groupId>org.springframework.boot</groupId>
 									<artifactId>spring-boot-configuration-processor</artifactId>
 								</path>
@@ -146,6 +161,11 @@
 								<path>
 									<groupId>org.projectlombok</groupId>
 									<artifactId>lombok</artifactId>
+								</path>
+								<path>
+								    <groupId>org.mapstruct</groupId>
+								    <artifactId>mapstruct-processor</artifactId>
+								    <version>${mapstruct.version}</version>
 								</path>
 							</annotationProcessorPaths>
 						</configuration>
