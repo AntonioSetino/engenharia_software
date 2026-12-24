@@ -3,7 +3,7 @@ package br.com.estudos.engenharia.converter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import br.com.estudos.engenharia.service.EncryptionService;
+import br.com.estudos.engenharia.service.infra.EncryptionService;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 

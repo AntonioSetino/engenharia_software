@@ -1,4 +1,4 @@
-package br.com.estudos.engenharia.service;
+package br.com.estudos.engenharia.service.infra;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;

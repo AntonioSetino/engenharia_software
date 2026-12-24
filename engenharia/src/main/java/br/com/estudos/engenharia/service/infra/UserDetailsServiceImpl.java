@@ -1,4 +1,4 @@
-package br.com.estudos.engenharia.service;
+package br.com.estudos.engenharia.service.infra;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

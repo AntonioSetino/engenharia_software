@@ -1,4 +1,4 @@
-package br.com.estudos.engenharia.service;
+package br.com.estudos.engenharia.service.infra;
 
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;

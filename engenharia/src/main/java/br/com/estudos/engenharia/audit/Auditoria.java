@@ -35,7 +35,7 @@ public class Auditoria {
 	@Column(name = "metodo", nullable = false, length = 50)
 	private String metodo;
 	
-	@Column(name = "args", nullable = false, length = 100)
+	@Column(name = "args", nullable = false, length = 500)
 	private String args;
 	
 }

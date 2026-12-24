@@ -12,8 +12,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import br.com.estudos.engenharia.dto.LoginRequestDTO;
 import br.com.estudos.engenharia.dto.TokenResponseDTO;
-import br.com.estudos.engenharia.service.AuthenticationService;
-import br.com.estudos.engenharia.service.TokenService;
+import br.com.estudos.engenharia.service.infra.AuthenticationService;
+import br.com.estudos.engenharia.service.infra.TokenService;
 
 @RestController
 @RequestMapping("/autenticacao")

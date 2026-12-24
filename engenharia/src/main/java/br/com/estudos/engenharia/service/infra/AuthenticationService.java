@@ -1,4 +1,4 @@
-package br.com.estudos.engenharia.service;
+package br.com.estudos.engenharia.service.infra;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;

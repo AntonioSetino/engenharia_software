@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
+import br.com.estudos.engenharia.audit.Auditavel;
 import br.com.estudos.engenharia.dto.PedidoDTO;
 import br.com.estudos.engenharia.event.PedidoCriadoEvent;
 import br.com.estudos.engenharia.mapper.ItemPedidoMapper;
@@ -24,6 +25,7 @@ public class PedidoService {
 	private final PedidoMapper pedidoMapper;
 	private final ItemPedidoMapper itemPedidoMapper;
 	
+	@Auditavel(classe = "PedidoService")
 	public PedidoDTO salvar(PedidoDTO pedidoDTO) {
 		PedidoDTO pedidoSalvo = pedidoMapper.toDTO(repository.save(buildPedido(pedidoDTO)));
 		eventPublisher.publishEvent(new PedidoCriadoEvent(this, pedidoSalvo));
@@ -41,6 +43,7 @@ public class PedidoService {
 		return pedido;
 	}
 	
+	@Auditavel(classe = "PedidoService")
 	public PedidoDTO obter(Long id) {
 		return pedidoMapper.toDTO(repository.findById(id).orElseThrow(() -> new NoResultException()));
 	}
