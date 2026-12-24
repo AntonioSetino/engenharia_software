@@ -1,12 +1,13 @@
 spring:
   application:
     name: engenharia-software
+  jackson:
+    default-property-inclusion: non_null
   jpa:
     hibernate:
       ddl-auto: update
       show-sql: false
   security:
-    debug: true
     jwt:
       secret: "0mKPuPsFg1IueomZiT/98/GeIukbn+9OT/i0M0vKMtw="
       issuer: "engenharia-software"
